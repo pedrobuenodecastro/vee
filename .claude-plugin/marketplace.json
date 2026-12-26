@@ -1,0 +1,12 @@
+{
+  "name": "vee",
+  "description": "Vee: the way to engineer real products with Claude.",
+  "owner": { "name": "Vee" },
+  "plugins": [
+    {
+      "name": "vee",
+      "source": "./",
+      "description": "Engineering with Claude: requirements, architecture, parts, 3D model, wiring, software and checked results."
+    }
+  ]
+}

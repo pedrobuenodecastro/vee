@@ -1,0 +1,8 @@
+{
+  "name": "vee",
+  "version": "1.0.0",
+  "description": "Engineering with Claude, from a description to a checked design: requirements, architecture, parts, 3D model, wiring, software and test results. Start with /vee or plain words.",
+  "author": { "name": "Vee" },
+  "license": "MIT",
+  "keywords": ["engineering", "requirements", "hardware", "cad", "electronics", "firmware"]
+}
