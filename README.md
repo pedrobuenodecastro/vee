@@ -9,6 +9,8 @@ software, checked results and files you can print.**
 
 ![Claude Code plugin. Works in the Claude desktop app. One command.](assets/badges.svg)
 
+<img src="assets/v-model.svg" alt="The V-model as Vee runs it: requirements, architecture and parts down the left, design at the bottom, checks up the right" width="900">
+
 </div>
 
 ## Start
@@ -114,6 +116,7 @@ skills/vee/SKILL.md   the steps and the rules
 skills/vee/guides/    one guide per kind of work
 agents/               the four agents
 .claude-plugin/       what Claude needs to install Vee
+assets/               the pictures on this page
 ```
 
 To change how Vee works, download this repository, install Vee with the folder's path in place of `pedrobuenodecastro/vee`, edit
