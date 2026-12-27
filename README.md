@@ -7,9 +7,7 @@
 **Describe what your product has to do. Vee takes it from requirements to parts, a 3D model, wiring,
 software, checked results and files you can print.**
 
-![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757)
-![Works in the Claude desktop app](https://img.shields.io/badge/works%20in-Claude%20desktop%20app-1f2328)
-![One command](https://img.shields.io/badge/commands-one-1a7f37)
+![Claude Code plugin. Works in the Claude desktop app. One command.](assets/badges.svg)
 
 </div>
 
