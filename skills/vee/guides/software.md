@@ -5,7 +5,7 @@
 - **Existing firmware** (an autopilot) is set up, not rewritten: keep its settings in `software/<block>/` as a
   file that can be loaded, with a reason for each value you changed.
 - **As small as it can be:** write only what the requirements you were given need, in as few files as stay easy to
-  read. Get the test in `requirements.md` running early, then improve it.
+  read. Get the test in `requirements.md` running early, and stop when it passes.
 - **Failures first:** write the test for lost connection, low battery and bad sensor data before the normal case.
 - **Simulation** goes in `simulation/`, one runnable file per test, in Python unless the project uses something
   else. Take every value from `requirements.md`, `parts.md` or the model, and list them at the top with where

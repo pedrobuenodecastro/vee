@@ -35,6 +35,7 @@ else check.
 - **Buy before make.** Vee designs only what you can't buy.
 - **Whoever designs doesn't check.** A separate agent looks for what is missing or wrong.
 - **Old results don't count.** Change a part, and the results that relied on it are marked out of date.
+- **It stops when it passes.** Vee doesn't keep polishing a design that meets its tests unless you ask.
 - **Your limits stay yours.** "Just make it pass" gets you options, not a quietly weaker requirement.
 
 ## From idea to files you can print
@@ -49,6 +50,9 @@ else check.
 | 6. Make it | 3MF, STL, STEP and DXF files to print, cut or order | ask for them |
 
 The 3D model is a 3D Builds page: turn it, change it and test it in a tab next to your chat.
+
+A V-model page stays beside the chat too. It shows what is done, what isn't and any open hazards, and it updates as the
+work is saved. Click a step to see what's in it, or a test to see its limit, result and the requirements it links to.
 
 ## The team
 
@@ -74,6 +78,7 @@ software/         code and its tests
 simulation/       flight, battery and other simulations
 results/          the full output of every test run
 results.md        every test, its status and the version it was run on
+status.md         what is done and to do in each step, shown on the V-model page
 ```
 
 Versions are saved in Git, so you can see what changed and go back. Each set of print files is tagged, so you can
@@ -86,7 +91,7 @@ You need:
 - a Claude account that can make 3D Builds
 - the Claude desktop app
 - [Claude Code](https://claude.com/claude-code) in the terminal, version 2.1.292 or later, to install the plugin
-- Git, and Node.js 22 or later
+- Git, Node.js 22 or later, and Python 3
 
 In a terminal, run:
 
@@ -101,19 +106,21 @@ been tested yet.
 
 ## Good to know
 
-- **The 3D model is stored on claude.ai,** private until you share it. Everything else stays in your folder.
+- **The 3D model and the V-model page are stored on claude.ai,** private until you share them. The page holds your
+  requirements, results and status list. Everything else stays in your folder.
 - **Strength tests are estimates,** one part at a time. Vee says what each one leaves out.
 - **Custom circuit boards and airflow simulation aren't included.** Wiring between bought modules is.
 - **Vee doesn't certify anything.** Have someone qualified check a design before you rely on it.
 
 ## What's inside
 
-One skill, eight short guides and four agents, all in plain text. No servers, no hooks, nothing running in the
+One skill, nine short guides, four agents and a small script that makes the V-model page, all in plain text. No servers, no hooks, nothing running in the
 background.
 
 ```text
 skills/vee/SKILL.md   the steps and the rules
 skills/vee/guides/    one guide per kind of work
+skills/vee/tools/     the V-model page and the script that fills it
 agents/               the four agents
 .claude-plugin/       what Claude needs to install Vee
 assets/               the pictures on this page

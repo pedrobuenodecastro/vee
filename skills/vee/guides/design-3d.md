@@ -24,6 +24,7 @@ prints per part. State the density used for each material and its source, the pa
 the model, such as wires, connectors and glue. If the margin is smaller than what's missing or unsure, say so
 plainly: such a result is an estimate.
 
-**Strength:** one test per part, with the loads and factors from the test in `requirements.md`. Hold the part
-no more firmly than in real life. State what the test leaves out. A test of one part says nothing about its
-neighbours: never present it as a result for the assembly.
+**Strength:** one test per part, with the loads and factors from the test in `requirements.md`. Hold the part no more
+firmly than in real life. State what the test leaves out. Once it passes, stop: no thicker parts, finer meshes or
+extra load cases unless the task asks for them. A test of one part says nothing about its neighbours: never present it
+as a result for the assembly.

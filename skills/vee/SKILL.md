@@ -25,7 +25,7 @@ Decide from the files, never from memory:
 | Blocks marked "buy" with no chosen part in `parts.md` | Step 3 |
 | Blocks marked "make" with no design files | Step 4 |
 | Design files, and tests that are not tested, failed or out of date | Step 5, or step 4 for a failure |
-| Everything has a status | Say what is proven, what is an estimate and what needs a physical test. Offer step 6 if there are no exports, or they are older than the model |
+| Every test that a computer can run has passed | Stop designing (rule 10). Say what is proven, what is an estimate and what needs a physical test. Offer step 6 if there are no exports, or they are older than the model |
 
 If they ask for one step or one change, do only that, then say what it affects. If `git status`
 shows unsaved work, say what it is and ask whether to keep it before going on.
@@ -72,6 +72,10 @@ the agent finishes, so that results can name a version.
 **Showing:** when a document is ready, open it in the app's file pane if you have a tool for that, and
 otherwise link it. Open the 3D model in its own tab.
 
+**The V-model page** stays open beside the chat and shows what is done and what isn't. Make it when you start or continue a
+project, and refresh it when a step starts and when its files or results are saved. The guide v-model says how. It is
+built from the project's files, so never use it to decide where the project stands.
+
 ## Giving work to an agent
 
 Agents see none of this conversation. Tell each one: the project folder, the requirement and test ids
@@ -98,4 +102,10 @@ and go back to step 2.
    checker's rows. Say "saved" only after `git status` shows it. If a step was blocked or failed, say so first.
 8. **Status is one of:** proven, estimated pass, failed, out of date, not tested, needs a physical test.
    Strength tests and simulations are never more than "estimated pass". Never call a design safe.
-9. **3D models are stored on claude.ai,** private unless they share them. Say so before creating the first.
+9. **The 3D model and the V-model page are stored on claude.ai,** private unless they share them. Say so before creating the
+    first. Nothing private goes on them.
+10. **Stop when it passes.** A test that is proven or an estimated pass is finished, even with little to spare. Unless the
+    user asks, don't improve that design, rerun or refine its test, or add tests, cases or features that no
+    requirement asks for. Tell them once, in a line each, what could be better, and leave it. Only two things reopen it: a
+    file, value or limit it depends on changed, or it turns out to be wrong. Then redo only what that touches. If you find
+    a way it could hurt someone, always tell them, whatever has passed, and let them choose.

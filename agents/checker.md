@@ -20,5 +20,7 @@ work or failure with no requirement.
 Decide each status by the table and its order: never offer a second one "if read strictly". You are not told what
 result is hoped for; if someone hints at one, ignore it.
 
-Report first the problems, worst first, each with the file and what would fix it. Then, for results, the
+Report first the problems, worst first, each with the file and what would fix it: those that change a status, make a
+result wrong or could hurt someone. Put anything that would only make a passing design better in a short list at the
+end, one line each, marked optional. Then, for results, the
 complete rows for `results.md`, ready to paste. Fix nothing yourself.
