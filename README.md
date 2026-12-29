@@ -7,9 +7,9 @@
 **Describe what your product has to do. Vee takes it from requirements to parts, a 3D model, wiring,
 software, checked results and files you can print.**
 
-![Claude Code plugin. Works in the Claude desktop app. One command.](assets/badges.svg)
+<img src="assets/badges.png" alt="Claude Code plugin. Works in the Claude desktop app. One command." width="430">
 
-<img src="assets/v-model.svg" alt="The V-model as Vee runs it: requirements, architecture and parts down the left, design at the bottom, checks up the right" width="900">
+<img src="assets/v-model.png" alt="The V-model as Vee runs it: requirements, architecture and parts down the left, design at the bottom, checks up the right" width="900">
 
 </div>
 
@@ -84,7 +84,8 @@ software/         code and its tests
 simulation/       flight, battery and other simulations
 results/          the full output of every test run
 results.md        every test, its status and the version it was run on
-status.md         what is done and to do in each step, shown on the V-model page
+status.md         what is done and to do in each step
+v-model.html      the V-model page, which shows all of this at a glance
 ```
 
 Versions are saved in Git, so you can see what changed and go back. Each set of print files is tagged, so you can
@@ -113,7 +114,7 @@ been tested yet.
 ## Good to know
 
 - **The 3D model and the V-model page are stored on claude.ai,** private until you share them. The page holds your
-  requirements, results and status list, and loads its fonts from Google. The project's files stay in your folder.
+  requirements, results and status list. The project's files stay in your folder.
 - **Vee has no servers and collects nothing.** It works through Claude, so your messages and the files Claude reads go
   to Claude, as in any other chat.
 - **3D models use Claude's own tools.** Claude downloads the 3D Builds tools from claude.ai and runs them on your
@@ -136,13 +137,12 @@ that asks for a private contact, and leave the details out.
 
 ## What's inside
 
-One skill, nine short guides, four agents and a small script that makes the V-model page, all in plain text. No servers, no hooks,
-nothing running in the background.
+One skill, nine short guides and four agents, all in plain text. No programs, no servers, no hooks, nothing running in the
+background.
 
 ```text
 skills/vee/SKILL.md   the steps and the rules
 skills/vee/guides/    one guide per kind of work
-skills/vee/tools/     the V-model page and the script that fills it
 agents/               the four agents
 .claude-plugin/       what Claude needs to install Vee
 assets/               the pictures on this page
