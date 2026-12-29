@@ -23,6 +23,12 @@ That's the only command. From there, you talk: "make it 250 g", "what's proven s
 battery", "give me the files to print". Come back days later, type `/vee`, and it continues where the project
 stands.
 
+More to try:
+
+- `/vee` A desk lamp with a 3D-printed arm that holds a 300 g head and runs from USB-C
+- `/vee` A weatherproof box for a garden sensor that lasts a month on one battery charge
+- In a project you already started: "Make the payload 250 g. What does that change?"
+
 ## Why Vee
 
 Ask a chatbot to "design a drone" and you get confident numbers that nobody checked. Vee makes Claude work the
@@ -107,15 +113,31 @@ been tested yet.
 ## Good to know
 
 - **The 3D model and the V-model page are stored on claude.ai,** private until you share them. The page holds your
-  requirements, results and status list. Everything else stays in your folder.
+  requirements, results and status list, and loads its fonts from Google. The project's files stay in your folder.
+- **Vee has no servers and collects nothing.** It works through Claude, so your messages and the files Claude reads go
+  to Claude, as in any other chat.
+- **3D models use Claude's own tools.** Claude downloads the 3D Builds tools from claude.ai and runs them on your
+  computer with Node.js.
+- **Parts searches use the web.** Search words, such as "2004 motor 25 g", go to the search service, and Claude opens
+  suppliers' pages.
 - **Strength tests are estimates,** one part at a time. Vee says what each one leaves out.
 - **Custom circuit boards and airflow simulation aren't included.** Wiring between bought modules is.
 - **Vee doesn't certify anything.** Have someone qualified check a design before you rely on it.
 
+## Help
+
+- **`/vee` doesn't show up:** start a new session. If it's still missing, run the install command again.
+- **The 3D model can't be made:** check that `node --version` says 22 or later, and that your Claude account can make
+  3D Builds.
+- **Vee can't save:** it needs Git, and asks before setting it up in your folder.
+
+For anything else, [open an issue](https://github.com/pedrobuenodecastro/vee/issues). For a security problem, open one
+that asks for a private contact, and leave the details out.
+
 ## What's inside
 
-One skill, nine short guides, four agents and a small script that makes the V-model page, all in plain text. No servers, no hooks, nothing running in the
-background.
+One skill, nine short guides, four agents and a small script that makes the V-model page, all in plain text. No servers, no hooks,
+nothing running in the background.
 
 ```text
 skills/vee/SKILL.md   the steps and the rules
