@@ -7,23 +7,11 @@
 **Describe what your product has to do. Vee takes it from requirements to parts, a 3D model, wiring,
 software, checked results and files you can print.**
 
-A Claude Code plugin · Works in the Claude desktop app · One command
+<img src="assets/badges.png" alt="Claude Code plugin. Works in the Claude desktop app. One command." width="430">
+
+<img src="assets/v-model.png" alt="The V-model as Vee runs it: requirements, architecture and parts down the left, design at the bottom, checks up the right" width="900">
 
 </div>
-
-```text
-DECIDE                                                               CHECK
-
-1. Requirements - - - - - - - - - - - - - - - - - - - -  Check the product
-   \                                                                  /
-    2. Architecture - - - - - - - - - - - - - - -  Check them together
-       \                                                          /
-        3. Parts - - - - - - - - - - - - - - -  5. Check each part
-           \                                                  /
-                  4. Design: 3D model, wiring, software
-```
-
-You decide down the left, and Vee checks up the right: every check answers a decision on the same line.
 
 ## Start
 
@@ -157,6 +145,7 @@ skills/vee/SKILL.md   the steps and the rules
 skills/vee/guides/    one guide per kind of work
 agents/               the four agents
 .claude-plugin/       what Claude needs to install Vee
+assets/               the pictures on this page
 ```
 
 To change how Vee works, download this repository, install Vee with the folder's path in place of `pedrobuenodecastro/vee`, edit
