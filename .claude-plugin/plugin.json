@@ -1,6 +1,6 @@
 {
   "name": "vee",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Engineering with Claude, from a description to a checked design: requirements, architecture, parts, 3D model, wiring, software and test results. Start with /vee or plain words.",
   "author": { "name": "Vee" },
   "homepage": "https://github.com/pedrobuenodecastro/vee",
