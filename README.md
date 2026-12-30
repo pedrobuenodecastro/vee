@@ -84,8 +84,7 @@ software/         code and its tests
 simulation/       flight, battery and other simulations
 results/          the full output of every test run
 results.md        every test, its status and the version it was run on
-status.md         what is done and to do in each step
-v-model.html      the V-model page, which shows all of this at a glance
+status.md         what is done and to do in each step, shown on the V-model page
 ```
 
 Versions are saved in Git, so you can see what changed and go back. Each set of print files is tagged, so you can
@@ -137,12 +136,13 @@ that asks for a private contact, and leave the details out.
 
 ## What's inside
 
-One skill, nine short guides and four agents, all in plain text. No programs, no servers, no hooks, nothing running in the
-background.
+One skill, nine short guides, four agents and a small script that makes the V-model page, all in plain text. No servers, no
+hooks, nothing running in the background.
 
 ```text
 skills/vee/SKILL.md   the steps and the rules
 skills/vee/guides/    one guide per kind of work
+skills/vee/tools/     the V-model page and the script that fills it
 agents/               the four agents
 .claude-plugin/       what Claude needs to install Vee
 assets/               the pictures on this page

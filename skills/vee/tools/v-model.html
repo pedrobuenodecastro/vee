@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__NAME__ V-model</title>
+<meta name="claude:search" content="Interactive V-model (systems engineering V diagram) of a product design project. Click a step to see what is done and what is still to do, filter the lists, and open any requirement to see its test, limit, result and the requirements it links to. Blue and white datasheet look, with a list of open hazards.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#10131f,#eceffc);--soft:light-dark(#4b5168,#a9b1cf);--zone:light-dark(#eef2ff,#141a30);--v:light-dark(#dbe3ff,#1d2750);--blue:light-dark(#1240e0,#2f58ee);--link:light-dark(#1240e0,#9db4ff);--line:light-dark(#c3cbe6,#36406a);--red:light-dark(#b3261e,#ff9a8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.n b{font-weight:600;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:#1240e0;color:#fff;padding-block:22px}
+header .w{display:flex;flex-wrap:wrap;gap:10px 40px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(32px,4.6vw,46px)}header p{margin:8px 0 0;max-width:60ch}
+header a{color:#fff;font-weight:600;font-size:17px;min-height:44px;display:inline-flex;align-items:center}
+main{display:grid;gap:28px;padding-block:26px 40px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:none;padding:0 16px;min-height:44px}.seg button+button{border-left:1px solid var(--line)}
+.seg [aria-pressed=true]{background:var(--blue);color:#fff}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--soft)}.key span{display:inline-flex;gap:7px;align-items:center}
+.v{position:relative;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:20px 0;padding-block:4px}
+.v svg{position:absolute;inset:0;width:100%;height:100%}
+.v svg path{fill:none;stroke:var(--v);stroke-width:64;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.n{position:relative;grid-column:var(--c)/span 4;grid-row:var(--r);text-align:left;border:2px solid var(--blue);border-radius:8px;background:var(--bg);padding:12px 13px;display:grid;gap:7px;align-content:start;min-height:104px}
+.n b{font-size:18px}.n small{font-size:14px;line-height:1.3}
+.n.done{background:var(--blue);color:#fff}.n.none{border-style:dashed;border-color:var(--soft)}
+.n i{display:block;height:8px;border-radius:4px;background:var(--v);overflow:hidden;align-self:end}.n i u{display:block;height:100%;background:var(--blue)}
+.n.done i{background:#ffffff55}.n.done i u{background:#fff}
+.n[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
+.n.pair{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--soft)}
+.k{position:relative;grid-row:var(--r);grid-column:var(--c)/var(--e);align-self:center;border-top:2px dashed var(--soft);height:0;text-align:center;margin-inline:8px}
+.k span{position:relative;top:-13px;background:var(--bg);padding:0 5px;white-space:nowrap;font-size:14px;color:var(--soft)}
+#d{background:var(--zone);border-radius:8px;padding:20px;scroll-margin-top:12px}
+#d h2{font-size:26px}#d>p{margin:8px 0 14px;color:var(--soft)}
+ul{list-style:none;margin:0;padding:0}
+.li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.m{width:18px;height:18px;border-radius:50%;border:2px solid var(--blue);margin-top:3px;flex:none;display:inline-block}
+.m.done{background:var(--blue)}.m.part{background:linear-gradient(90deg,var(--blue) 50%,transparent 50%)}.m.none,.m.ask{border-style:dashed;border-color:var(--soft)}.m.bad{background:var(--red);border-color:var(--red);border-radius:3px}.n.bad{border-color:var(--red)}[hidden]{display:none!important}
+.key .m{margin:0;width:15px;height:15px}
+details{border-top:1px solid var(--line)}summary{display:grid;grid-template-columns:22px 1fr 14px;gap:10px;padding:11px 0;cursor:pointer;min-height:44px;list-style:none}
+summary::-webkit-details-marker{display:none}summary::after{content:"";width:8px;height:8px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:6px}[open]>summary::after{transform:rotate(225deg);margin-top:10px}
+summary small,.li small{display:block;color:var(--soft);font-size:14px}
+.b{padding:0 0 14px 32px;font-size:15px}.b p{margin:0 0 9px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 10px}dt{color:var(--soft)}dd{margin:0}
+.t{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.t button{border:1px solid var(--line);background:var(--bg);color:var(--link);border-radius:6px;min-height:44px;padding:4px 12px;text-align:left}
+#hazards{border-top:3px solid var(--red);padding-top:18px}#hazards h2{font-size:28px;color:var(--red)}#hazards>p{max-width:68ch}
+#hz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:4px 32px;padding:0;list-style:none}
+#hz li{border-top:1px solid var(--line);padding:14px 0}#hz h3{font-size:18px;margin-bottom:6px}#hz p{margin:0 0 6px}
+footer{color:var(--soft);font-size:14px;padding-bottom:36px}
+@media(min-width:1080px){.top{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:28px;align-items:start}#d{max-height:760px;overflow:auto}}
+@media(max-width:1079px){#d{margin-top:24px}}
+@media(min-width:621px){.l4{margin-inline-end:7px}.r4{margin-inline-start:7px}}
+@media(max-width:620px){.v{grid-template-columns:1fr 1fr;gap:14px 10px}.n{grid-column:auto;padding:10px}.n b{font-size:16px}.k{display:none}.l1{margin-inline-start:0}.l2{margin-inline-start:8px}.l3{margin-inline-start:16px}.l4{margin-inline-start:24px}.r2{margin-inline-end:8px}.r3{margin-inline-end:16px}.r4{margin-inline-end:24px}.v svg path{stroke-width:40}}
+</style></head><body>
+<header><div class="w"><div><h1>__NAME__ V-model</h1><p id="sum"></p></div><a href="#hazards" id="hl" hidden></a></div></header>
+<main class="w">
+<section class="top"><div>
+<div class="bar"><div class="seg" role="group" aria-label="Show">
+<button id="f-all" aria-pressed="true">Everything</button><button id="f-done" aria-pressed="false">Done</button><button id="f-todo" aria-pressed="false">Not done</button></div>
+<div class="key"><span><i class="m done"></i>Done</span><span><i class="m part"></i>Started</span><span><i class="m none"></i>Not started</span></div></div>
+<div class="v" id="v"></div></div>
+<aside id="d" aria-live="polite"></aside></section>
+<section id="hazards" hidden><h2 id="hh"></h2><p>A safety check can miss things. Have someone qualified look at the design before it's built or used.</p><ul id="hz"></ul></section>
+</main>
+<footer class="w"><p id="ft"></p></footer>
+<script>{
+const P=/*DATA*/,R=P.tests;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),$=i=>document.getElementById(i);
+const st=r=>({'proven':'done','estimated pass':'done','failed':'bad','out of date':'part'})[r.status]||(r.got?'part':'none');
+const lab=r=>({'proven':'Proven','estimated pass':'Passes, as an estimate','failed':'Failed','out of date':'Out of date','needs a physical test':'Needs the real thing'})[r.status]||(r.got?'Not tested in full: partly run':'Not tested');
+const D='done',names={done:'done',part:'started',none:'not started',ask:'to settle',bad:'failed'};
+const S=[['requirements','Requirements',1,'l','product-tests','What the product must do.'],['architecture','Architecture',2,'l','subsystem-tests','The blocks, how they connect, and how weight and power are shared.'],['parts','Parts',3,'l','part-tests','What to buy.'],['design','Design',4,'l','','The 3D model, wiring, software and simulations.'],['build','Build',4,'r','','Making the real thing.'],
+['part-tests','Part tests',3,'r','parts','Does each part meet its limit?',2],['subsystem-tests','Subsystem tests',2,'r','architecture','Does each subsystem meet its share?',1],['product-tests','Whole-product tests',1,'r','requirements','Does the product do what was asked?',0]
+].map(([id,name,row,side,pair,intro,level])=>{const s={id,name,row,side,pair,intro};
+if(level>=0){const t=s.tests=R.filter(r=>r.level==level);s.tot=t.length;s.k=t.filter(r=>st(r)==D).length;
+s.state=t.some(r=>st(r)=='bad')?'bad':s.tot&&s.k==s.tot?D:t.some(r=>st(r)!='none')?'part':'none';s.line=s.tot?s.k+' of '+s.tot+' pass':'No tests yet'}
+else{const i=s.items=P.steps[name],n=k=>i.filter(x=>x[0]==k).length,must=i.length-n('ask');
+s.state=must&&n(D)==must?D:n(D)+n('part')?'part':'none';
+const c=id=='requirements'&&R.length?new Set(R.map(r=>r.req)).size+' written':must?n(D)+' of '+must+' done':'Nothing yet';s.line=c+(n('ask')?', '+n('ask')+' to settle':'')}
+return s});
+const num=k=>R.filter(r=>r.status==k).length,pv=num('proven'),es=num('estimated pass'),fl=num('failed'),pass=pv+es;
+$('sum').textContent=(R.length?pass+' of '+R.length+' tests pass so far'+(pass?!es?', all proven':!pv?', all as estimates':': '+pv+' proven, '+es+' as estimates':'')+'.'+(fl?' '+fl+' failed.':''):'No tests written yet.')+(S[4].state=='none'?' Nothing has been built yet.':'');
+$('ft').textContent='Made from the project\'s files on '+P.date+(P.version?', saved version '+P.version:'')+'. An estimate comes from a simulation, a strength test or a guessed value. It doesn\'t prove that the real thing does it.';
+if(P.hazards.length){const n=P.hazards.length,w=n+(n>1?' hazards':' hazard')+' still open';$('hl').textContent='Not ready to build: '+w;$('hh').textContent=w;$('hl').hidden=$('hazards').hidden=false;
+$('hz').innerHTML=P.hazards.map(h=>`<li><h3>${esc(h[0])}</h3>${h[1]?`<p>${esc(h[1])}</p>`:''}${h[2]?`<p><strong>Way out:</strong> ${esc(h[2])}</p>`:''}</li>`).join('')}
+$('v').innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M14 4L46 92L54 92L86 4"/></svg>'+[...S].sort((a,b)=>a.row-b.row||(a.side>b.side?1:-1)).map(s=>{
+const c=s.side=='l'?s.row:s.row==4?8:12-s.row;
+return `<button class="n ${s.state} ${s.side}${s.row}" id="n-${s.id}" data-s="${s.id}" aria-pressed="false" style="--r:${s.row};--c:${c}"><b>${s.name}</b><small>${esc(s.line)}</small>${s.tests&&s.tot?`<i><u style="width:${s.k/s.tot*100}%"></u></i>`:''}</button>`+(s.side=='l'&&s.pair?`<div class="k" style="--r:${s.row};--c:${s.row+4};--e:${12-s.row}"><span>checked by</span></div>`:'')}).join('');
+let cur=(S.find(s=>s.state!=D)||S[0]).id,f='all';
+const ok=x=>f=='all'||(f=='done')==(x==D);
+const link=r=>`<button data-q="${esc(r.id)}">${esc(r.name)}</button>`;
+const row=r=>{const kids=R.filter(x=>x.parents.includes(r.req)),up=R.filter(x=>r.parents.includes(x.req));
+return `<details id="q-${esc(r.id)}"><summary><span class="m ${st(r)}"></span><span>${esc(r.name)}<small>${lab(r)}</small></span></summary><div class="b"><p>${esc(r.text)}</p><dl><dt>Limit</dt><dd>${esc(r.limit)}</dd><dt>Result</dt><dd>${esc(r.got||'none yet')}</dd><dt>Method</dt><dd>${esc(r.method)}</dd><dt>Number</dt><dd>${esc(r.req)}, test ${esc(r.id)}</dd></dl>${r.note?'<p>Checker\'s note: '+esc(r.note)+'</p>':''}${up.length?`<div class="t">Comes from ${up.map(link).join('')}</div>`:''}${kids.length?`<div class="t" style="margin-top:8px">Split into ${kids.map(link).join('')}</div>`:''}</div></details>`};
+function show(){const s=S.find(x=>x.id==cur);
+for(const b of $('v').querySelectorAll('.n')){b.setAttribute('aria-pressed',b.dataset.s==cur);b.classList.toggle('pair',b.dataset.s==s.pair)}
+for(const k of['all','done','todo'])$('f-'+k).setAttribute('aria-pressed',k==f);
+const h=s.tests?s.tests.filter(r=>ok(st(r))).map(row).join(''):s.items.filter(i=>ok(i[0])).map(i=>`<li class="li"><span class="m ${i[0]}" role="img" aria-label="${names[i[0]]}"></span><span>${esc(i[1])}${i[2]?`<small>${esc(i[2])}</small>`:''}</span></li>`).join('');
+$('d').innerHTML=`<h2>${s.name}</h2><p>${esc(s.intro)}</p>${s.tests?h:'<ul>'+h+'</ul>'}${h?'':'<p>'+(f=='all'?'Nothing here yet.':'Nothing here with this filter.')+'</p>'}`;$('d').scrollTop=0}
+function go(id){cur=id;show();try{history.replaceState(null,'','#'+id)}catch(e){}if(innerWidth<1080)$('d').scrollIntoView({block:'nearest'})}
+document.addEventListener('click',e=>{const n=e.target.closest('[data-s]'),q=e.target.closest('[data-q]'),b=e.target.closest('.seg button');
+if(n)go(n.dataset.s);if(b){f=b.id.slice(2);show()}
+if(q){const i=q.dataset.q,s=S.find(x=>x.tests&&x.tests.some(r=>r.id==i));f='all';go(s.id);const el=$('q-'+i);el.open=true;el.scrollIntoView({block:'nearest'});el.firstElementChild.focus()}});
+const fromHash=()=>{const i=location.hash.slice(1);if(S.some(s=>s.id==i)){cur=i;show()}};
+addEventListener('hashchange',fromHash);show();fromHash();
+}</script></body></html>
